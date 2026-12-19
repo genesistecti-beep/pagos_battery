@@ -263,4 +263,841 @@
       background: var(--brand-blue);
       color: #FFFFFF;
       border-color: var(--brand-blue);
-      box-shadow: 0 2px 6px rgba(0, 59,
+      box-shadow: 0 2px 6px rgba(0, 59, 142, 0.25);
+    }
+
+    .filter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       TARJETAS DE CUENTAS BANCARIAS
+       ========================================================================== */
+    .accounts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bank-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .bank-accent-bar {
+      height: 5px;
+      width: 100%;
+    }
+
+    .bank-card-body {
+      padding: 16px 18px 18px;
+    }
+
+    .bank-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bank-name-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bank-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .bank-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .bank-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .factura-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FEF2F2;
+      color: var(--brand-red);
+      border: 1px solid #FECACA;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bloque de Titular y datos */
+    .detail-block {
+      background: #F8FAFC;
+      border: 1px solid #E6ECF5;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .titular-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .btn-copy-mini {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--brand-navy);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy-mini:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .btn-copy-mini:active {
+      transform: scale(0.96);
+    }
+
+    .btn-copy-mini.copied {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #059669;
+    }
+
+    /* Bloque de CLABE y Cuenta */
+    .clabe-box {
+      background: #F8FAFC;
+      border: 1px solid #DCE3EE;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .clabe-number {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      letter-spacing: 0.06em;
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .account-extra {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .account-extra-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .account-extra-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .account-extra-num {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .account-sucursal {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    /* Botón principal de Copiar CLABE */
+    .btn-copy-clabe {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      background-color: var(--brand-blue);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 3px 8px rgba(0, 59, 142, 0.22);
+    }
+
+    .btn-copy-clabe:hover {
+      background-color: var(--brand-blue-hover);
+    }
+
+    .btn-copy-clabe:active {
+      transform: scale(0.985);
+    }
+
+    .btn-copy-clabe.copied {
+      background-color: var(--success-bg) !important;
+      color: var(--success-text) !important;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ==========================================================================
+       TARJETA DE ENVÍO DE COMPROBANTE POR WHATSAPP
+       ========================================================================== */
+    .whatsapp-card {
+      margin-top: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--brand-red);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .whatsapp-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 4px;
+    }
+
+    .whatsapp-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      background-color: var(--whatsapp-bg);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 10px rgba(37, 211, 102, 0.28);
+      transition: background-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.985);
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA Y NOTIFICACIÓN TOAST
+       ========================================================================== */
+    .footer-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-note svg {
+      flex-shrink: 0;
+      color: var(--brand-red);
+      margin-top: 1px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(27, 42, 89, 0.35);
+      border: 1px solid rgba(255, 222, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10B981;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 380px) {
+      .clabe-number {
+        font-size: 15px;
+        letter-spacing: 0.04em;
+      }
+      .header-title {
+        font-size: 19px;
+      }
+      .header-logo-wrap {
+        width: 66px;
+        height: 66px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- =====================================================================
+         1. ENCABEZADO BATTERY CENTER
+         ===================================================================== -->
+    <header class="header-card">
+      <div class="header-brand-stripe">
+        <span class="stripe-yellow"></span>
+        <span class="stripe-red"></span>
+      </div>
+
+      <div class="header-content">
+        <div class="header-top">
+          <div class="header-info">
+            <div class="header-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              Transferencia SPEI • Facturación
+            </div>
+            <h1 class="header-title" id="business-name">Battery Center</h1>
+            <p class="header-slogan" id="business-slogan">¡¡Con la pila bien puesta!!</p>
+            <p class="header-rfc" id="business-rfc"></p>
+          </div>
+
+          <div class="header-logo-wrap">
+            <!-- Coloca motocraf.png en la misma carpeta que este archivo HTML -->
+            <img
+              src="motocraf.png"
+              alt="Logo Battery Center"
+              class="header-logo-img"
+              onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+            />
+            <div id="logo-fallback" class="logo-fallback" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFDE00" stroke="#003B8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:2px;">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>BATTERY<br/>CENTER</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="instruction-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Elige una cuenta, toca <strong>Copiar CLABE</strong> o <strong>Copiar cuenta</strong> y envíanos tu comprobante.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         2. BARRA DE FILTRO RÁPIDO POR BANCO
+         ===================================================================== -->
+    <nav class="filter-wrapper" aria-label="Filtrar por banco">
+      <div class="filter-scroll" id="filter-bar"></div>
+    </nav>
+
+    <!-- =====================================================================
+         3. LISTADO DE TARJETAS BANCARIAS (CUENTAS CON FACTURA)
+         ===================================================================== -->
+    <section class="accounts-list" id="accounts-container" aria-live="polite"></section>
+
+    <!-- =====================================================================
+         4. BOTÓN DE WHATSAPP PARA ENVIAR COMPROBANTE
+         ===================================================================== -->
+    <section class="whatsapp-card" aria-label="Enviar comprobante de pago">
+      <h2 class="whatsapp-title">¿Ya realizaste tu pago?</h2>
+      <p class="whatsapp-desc">
+        Envíanos tu comprobante de depósito o transferencia por WhatsApp (junto con tu constancia fiscal si requieres factura).
+      </p>
+      <a
+        id="whatsapp-link"
+        class="btn-whatsapp"
+        href="https://wa.me/529531256836?text=Hola%20Battery%20Center%2C%20te%20env%C3%ADo%20mi%20comprobante%20de%20transferencia%20SPEI."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+        <span>Enviar comprobante • 953 125 6836</span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         5. AVISO DE VERIFICACIÓN EN PIE DE PÁGINA
+         ===================================================================== -->
+    <footer class="footer-note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>
+        Antes de confirmar tu transferencia SPEI, verifica en tu app bancaria que el <strong>nombre del beneficiario</strong> coincida con el titular indicado.
+      </span>
+    </footer>
+  </main>
+
+  <!-- Notificación flotante (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="assertive">
+    <span class="toast-check">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </span>
+    <span id="toast-message">Dato copiado al portapapeles</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURACIÓN DE DATOS — BATTERY CENTER
+       ========================================================================= */
+    const DATOS_NEGOCIO = {
+      nombre: "Battery Center",
+      eslogan: "¡¡Con la pila bien puesta!!",
+      rfc: "", // Si deseas mostrar RFC, escríbelo aquí (ej. "RFC: XXXX000000XXX")
+      whatsappNumero: "529531256836", // 52 + 10 dígitos
+      whatsappVisible: "953 125 6836"
+    };
+
+    // Primeras 4 cuentas (Depósito o transferencia SI requiere factura)
+    const CUENTAS = [
+      {
+        banco: "Banamex",
+        color: "#004B87",
+        titular: "LUIS RAMIREZ SANCHEZ",
+        clabe: "002613701821803170",
+        numeroCuenta: "2180317",
+        sucursal: "7018",
+        requiereFactura: true,
+        nota: "Depósito o transferencia"
+      },
+      {
+        banco: "BBVA",
+        color: "#004481",
+        titular: "LUIS RAMIREZ SANCHEZ",
+        clabe: "012610004873841061",
+        numeroCuenta: "048 738 41 06",
+        sucursal: "",
+        requiereFactura: true,
+        nota: "Depósito o transferencia"
+      },
+      {
+        banco: "Banorte",
+        color: "#EB0029",
+        titular: "NALLELY GONZALEZ GONZALEZ",
+        clabe: "072613012650460319",
+        numeroCuenta: "1265046031",
+        sucursal: "",
+        requiereFactura: true,
+        nota: "Depósito o transferencia"
+      },
+      {
+        banco: "BBVA",
+        color: "#004481",
+        titular: "NALLELY GONZALEZ GONZALEZ",
+        clabe: "012610004671468413",
+        numeroCuenta: "046 714 68 41",
+        sucursal: "",
+        requiereFactura: true,
+        nota: "Depósito o transferencia"
+      }
+    ];
+
+    /* =========================================================================
+       LÓGICA DE RENDERIZADO, FILTRADO Y COPIADO SEGURO EN WHATSAPP
+       ========================================================================= */
+    let filtroActivo = "Todos";
+    let toastTimer = null;
+
+    const ICON_COPY = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>`;
+
+    const ICON_CHECK = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>`;
+
+    const ICON_COPY_SM = `
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>`;
+
+    function formatearClabeVisual(clabe) {
+      const limpia = String(clabe).replace(/\D/g, "");
+      if (limpia.length !== 18) return limpia;
+      return `${limpia.slice(0, 3)} ${limpia.slice(3, 6)} ${limpia.slice(6, 17)} ${limpia.slice(17)}`;
+    }
+
+    function obtenerInicialesBanco(nombreBanco) {
+      const limpio = nombreBanco.trim();
+      if (limpio.length <= 4) return limpio.toUpperCase();
+      const palabras = limpio.split(/\s+/);
+      if (palabras.length >= 2) {
+        return (palabras[0][0] + palabras[1][0]).toUpperCase();
+      }
+      return limpio.slice(0, 3).toUpperCase();
+    }
+
+    function actualizarEnlaceWhatsApp(banco, titular) {
+      const link = document.getElementById("whatsapp-link");
+      if (!link) return;
+      const mensaje = banco
+        ? `Hola ${DATOS_NEGOCIO.nombre}, te envío mi comprobante de pago realizado a la cuenta de ${banco} (${titular}).`
+        : `Hola ${DATOS_NEGOCIO.nombre}, te envío mi comprobante de transferencia SPEI.`;
+      link.href = `https://wa.me/${DATOS_NEGOCIO.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+    }
+
+    function copiarTextoAlPortapapeles(texto) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(texto)
+            .then(() => resolve(true))
+            .catch(() => resolve(copiarFallbackTextarea(texto)));
+        } else {
+          resolve(copiarFallbackTextarea(texto));
+        }
+      });
+    }
+
+    function copiarFallbackTextarea(texto) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = texto;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "-9999px";
+        textarea.style.left = "-9999px";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+
+        const range = document.createRange();
+        range.selectNodeContents(textarea);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        textarea.setSelectionRange(0, texto.length);
+
+        const exito = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return exito;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function mostrarToast(mensaje) {
+      const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = mensaje;
+      toastEl.classList.add("show");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2600);
+    }
+
+    function renderizarEncabezado() {
+      document.getElementById("business-name").textContent = DATOS_NEGOCIO.nombre;
+      const elSlogan = document.getElementById("business-slogan");
+      elSlogan.textContent = DATOS_NEGOCIO.eslogan || "";
+      elSlogan.style.display = DATOS_NEGOCIO.eslogan ? "block" : "none";
+
+      const elRfc = document.getElementById("business-rfc");
+      if (DATOS_NEGOCIO.rfc && DATOS_NEGOCIO.rfc.trim() !== "") {
+        elRfc.textContent = DATOS_NEGOCIO.rfc.trim();
+        elRfc.style.display = "block";
+      } else {
+        elRfc.style.display = "none";
+      }
+
+      actualizarEnlaceWhatsApp();
+    }
+
+    function renderizarFiltros() {
+      const filterBar = document.getElementById("filter-bar");
+      const bancosUnicos = ["Todos", ...new Set(CUENTAS.map((c) => c.banco))];
+
+      filterBar.innerHTML = bancosUnicos.map((banco) => {
+        const cuentaRef = CUENTAS.find((c) => c.banco === banco);
+        const dotHtml = cuentaRef
+          ? `<span class="filter-dot" style="background-color: ${cuentaRef.color};"></span>`
+          : "";
+        const isActive = filtroActivo === banco ? "active" : "";
+        return `
+          <button type="button" class="filter-pill ${isActive}" data-filter="${banco}">
+            ${dotHtml}
+            <span>${banco}</span>
+          </button>
+        `;
+      }).join("");
+
+      filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filtroActivo = btn.getAttribute("data-filter");
+          renderizarFiltros();
+          renderizarCuentas();
+        });
+      });
+    }
+
+    function renderizarCuentas() {
+      const container = document.getElementById("accounts-container");
+      const filtradas = filtroActivo === "Todos"
+        ? CUENTAS
+        : CUENTAS.filter((c) => c.banco === filtroActivo);
+
+      container.innerHTML = filtradas.map((cuenta, idx) => {
+        const clabeLimpia = String(cuenta.clabe).replace(/\D/g, "");
+        const clabeVisual = formatearClabeVisual(clabeLimpia);
+        const cuentaLimpia = String(cuenta.numeroCuenta || "").replace(/\D/g, "");
+        const iniciales = obtenerInicialesBanco(cuenta.banco);
+        const tieneNumeroCuenta = cuenta.numeroCuenta && cuenta.numeroCuenta.trim() !== "";
+        const tieneSucursal = cuenta.sucursal && cuenta.sucursal.trim() !== "";
+
+        return `
+          <article class="bank-card" data-index="${idx}">
+            <div class="bank-accent-bar" style="background-color: ${cuenta.color};"></div>
+            <div class="bank-card-body">
+              <div class="bank-header-row">
+                <div class="bank-name-group">
+                  <div class="bank-avatar" style="background-color: ${cuenta.color};">
+                    ${iniciales}
+                  </div>
+                  <div>
+                    <h2 class="bank-name">${cuenta.banco}</h2>
+                    ${cuenta.nota ? `<p class="bank-note">${cuenta.nota}</p>` : ""}
+                  </div>
+                </div>
+                ${cuenta.requiereFactura ? `<span class="factura-badge">Si requiere factura</span>` : ""}
+              </div>
+
+              <div class="detail-block">
+                <div class="detail-label">Beneficiario / Titular</div>
+                <div class="copy-row">
+                  <span class="titular-value">${cuenta.titular}</span>
+                  <button
+                    type="button"
+                    class="btn-copy-mini"
+                    data-copy-value="${cuenta.titular}"
+                    data-copy-label="Nombre del titular copiado"
+                    aria-label="Copiar nombre del titular de ${cuenta.banco}"
+                  >
+                    ${ICON_COPY_SM}
+                    <span>Copiar</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="clabe-box">
+                <div class="detail-label">CLABE Interbancaria (18 dígitos)</div>
+                <div class="clabe-number">${clabeVisual}</div>
+
+                ${tieneNumeroCuenta ? `
+                  <div class="account-extra">
+                    <div class="account-extra-info">
+                      <span class="account-extra-label">Número de cuenta</span>
+                      <span class="account-extra-num">${cuenta.numeroCuenta}</span>
+                      ${tieneSucursal ? `<span class="account-sucursal">Sucursal: ${cuenta.sucursal}</span>` : ""}
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-copy-mini"
+                      data-copy-value="${cuentaLimpia}"
+                      data-copy-label="Cuenta de ${cuenta.banco} copiada"
+                      data-bank-name="${cuenta.banco}"
+                      data-titular="${cuenta.titular}"
+                      aria-label="Copiar número de cuenta de ${cuenta.banco}"
+                    >
+                      ${ICON_COPY_SM}
+                      <span>Copiar cuenta</span>
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+
+              <button
+                type="button"
+                class="btn-copy-clabe"
+                data-copy-clabe="${clabeLimpia}"
+                data-bank-name="${cuenta.banco}"
+                data-titular="${cuenta.titular}"
+              >
+                ${ICON_COPY}
+                <span>Copiar CLABE</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Eventos para copiar CLABE (botón principal)
+      container.querySelectorAll(".btn-copy-clabe").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const clabe = btn.getAttribute("data-copy-clabe");
+          const banco = btn.getAttribute("data-bank-name");
+          const titular = btn.getAttribute("data-titular");
+          await copiarTextoAlPortapapeles(clabe);
+          actualizarEnlaceWhatsApp(banco, titular);
+
+          btn.classList.add("copied");
+          btn.innerHTML = `${ICON_CHECK}<span>¡CLABE copiada!</span>`;
+          mostrarToast(`CLABE de ${banco} copiada (18 dígitos)`);
+
+          clearTimeout(btn._resetTimer);
+          btn._resetTimer = setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = `${ICON_COPY}<span>Copiar CLABE</span>`;
+          }, 2500);
+        });
+      });
+
+      // Eventos para botones mini (Titular y Número de cuenta)
+      container.querySelectorAll(".btn-copy-mini").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const valor = btn.getAttribute("data-copy-value");
+          const mensaje = btn.getAttribute("data-copy-label") || "Copiado al portapapeles";
+          const banco = btn.getAttribute("data-bank-name");
+          const titular = btn.getAttribute("data-titular");
+          const textoOriginal = btn.querySelector("span").textContent;
+
+          await copiarTextoAlPortapapeles(valor);
+          if (banco && titular) {
+            actualizarEnlaceWhatsApp(banco, titular);
+          }
+
+          btn.classList.add("copied");
+          btn.innerHTML = `<span>¡Copiado!</span>`;
+          mostrarToast(mensaje);
+
+          clearTimeout(btn._resetTimer);
+          btn._resetTimer = setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = `${ICON_COPY_SM}<span>${textoOriginal}</span>`;
+          }, 2000);
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderizarEncabezado();
+      renderizarFiltros();
+      renderizarCuentas();
+    });
+  </script>
+</body>
+</html>
