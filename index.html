@@ -73,14 +73,12 @@
       background: linear-gradient(145deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 0;
       box-shadow: var(--shadow-md);
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Franja superior inspirada en la batería del logotipo */
     .header-brand-stripe {
       display: flex;
       height: 7px;
@@ -128,8 +126,8 @@
     }
 
     .header-logo-wrap {
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 92px;
       border-radius: 14px;
       background: #FFFFFF;
       padding: 4px;
@@ -216,7 +214,41 @@
     }
 
     /* ==========================================================================
-       BARRA DE FILTRO RÁPIDO POR BANCO (SCROLL HORIZONTAL)
+       SELECTOR DE FACTURACIÓN (CON FACTURA / SIN FACTURA)
+       ========================================================================== */
+    .billing-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #E4EAF3;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .billing-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .billing-tab.active {
+      background: #FFFFFF;
+      color: var(--brand-navy);
+      box-shadow: 0 2px 6px rgba(27, 42, 89, 0.12);
+    }
+
+    /* ==========================================================================
+       BARRA DE FILTRO RÁPIDO POR BANCO
        ========================================================================== */
     .filter-wrapper {
       margin-bottom: 16px;
@@ -289,7 +321,6 @@
       box-shadow: var(--shadow-sm);
       overflow: hidden;
       position: relative;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .bank-accent-bar {
@@ -312,26 +343,33 @@
     .bank-name-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
-    .bank-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+    .bank-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 12px;
-      color: #FFFFFF;
       flex-shrink: 0;
-      letter-spacing: -0.02em;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .bank-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
     }
 
     .bank-name {
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
       line-height: 1.2;
     }
@@ -346,15 +384,24 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #FEF2F2;
-      color: var(--brand-red);
-      border: 1px solid #FECACA;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .factura-badge.con-factura {
+      background: #FEF2F2;
+      color: var(--brand-red);
+      border: 1px solid #FECACA;
+    }
+
+    .factura-badge.sin-factura {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
     }
 
     /* Bloque de Titular y datos */
@@ -423,7 +470,7 @@
       color: #059669;
     }
 
-    /* Bloque de CLABE y Cuenta */
+    /* Bloque de CLABE, Cuenta y Tarjeta */
     .clabe-box {
       background: #F8FAFC;
       border: 1px solid #DCE3EE;
@@ -456,6 +503,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .account-extra-label {
@@ -472,12 +520,13 @@
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: 0.04em;
+      word-break: break-all;
     }
 
-    .account-sucursal {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
+    .account-helper {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
     }
 
     /* Botón principal de Copiar CLABE */
@@ -639,8 +688,11 @@
         font-size: 19px;
       }
       .header-logo-wrap {
-        width: 66px;
-        height: 66px;
+        width: 64px;
+        height: 80px;
+      }
+      .billing-tab {
+        font-size: 11.5px;
       }
     }
   </style>
@@ -664,7 +716,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
               </svg>
-              Transferencia SPEI • Facturación
+              Transferencia SPEI • Datos Oficiales
             </div>
             <h1 class="header-title" id="business-name">Battery Center</h1>
             <p class="header-slogan" id="business-slogan">¡¡Con la pila bien puesta!!</p>
@@ -672,9 +724,9 @@
           </div>
 
           <div class="header-logo-wrap">
-            <!-- Coloca motocraf.png en la misma carpeta que este archivo HTML -->
+            <!-- Sube motocraf.png (en minúsculas) en la misma carpeta que index.html -->
             <img
-              src="motocraf.png"
+              src="./motocraf.png"
               alt="Logo Battery Center"
               class="header-logo-img"
               onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
@@ -693,25 +745,30 @@
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span>Elige una cuenta, toca <strong>Copiar CLABE</strong> o <strong>Copiar cuenta</strong> y envíanos tu comprobante.</span>
+          <span>Elige si requieres factura, toca <strong>Copiar CLABE</strong> y envíanos tu comprobante por WhatsApp.</span>
         </div>
       </div>
     </header>
 
     <!-- =====================================================================
-         2. BARRA DE FILTRO RÁPIDO POR BANCO
+         2. SELECTOR CON FACTURA / SIN FACTURA
+         ===================================================================== -->
+    <div class="billing-tabs" id="billing-tabs" role="tablist" aria-label="Filtrar por facturación"></div>
+
+    <!-- =====================================================================
+         3. BARRA DE FILTRO RÁPIDO POR BANCO
          ===================================================================== -->
     <nav class="filter-wrapper" aria-label="Filtrar por banco">
       <div class="filter-scroll" id="filter-bar"></div>
     </nav>
 
     <!-- =====================================================================
-         3. LISTADO DE TARJETAS BANCARIAS (CUENTAS CON FACTURA)
+         4. LISTADO DE TARJETAS BANCARIAS
          ===================================================================== -->
     <section class="accounts-list" id="accounts-container" aria-live="polite"></section>
 
     <!-- =====================================================================
-         4. BOTÓN DE WHATSAPP PARA ENVIAR COMPROBANTE
+         5. BOTÓN DE WHATSAPP PARA ENVIAR COMPROBANTE
          ===================================================================== -->
     <section class="whatsapp-card" aria-label="Enviar comprobante de pago">
       <h2 class="whatsapp-title">¿Ya realizaste tu pago?</h2>
@@ -733,7 +790,7 @@
     </section>
 
     <!-- =====================================================================
-         5. AVISO DE VERIFICACIÓN EN PIE DE PÁGINA
+         6. AVISO DE VERIFICACIÓN EN PIE DE PÁGINA
          ===================================================================== -->
     <footer class="footer-note">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -764,59 +821,173 @@
     const DATOS_NEGOCIO = {
       nombre: "Battery Center",
       eslogan: "¡¡Con la pila bien puesta!!",
-      rfc: "", // Si deseas mostrar RFC, escríbelo aquí (ej. "RFC: XXXX000000XXX")
-      whatsappNumero: "529531256836", // 52 + 10 dígitos
+      rfc: "", // Si deseas mostrar RFC, escríbelo aquí
+      whatsappNumero: "529531256836",
       whatsappVisible: "953 125 6836"
     };
 
-    // Primeras 4 cuentas (Depósito o transferencia SI requiere factura)
+    /*
+      Tip para logos PNG oficiales:
+      Si subes imágenes oficiales a una carpeta "logos/" en tu repositorio
+      (ej. logos/bbva.png), escribe esa ruta en la propiedad logoImg.
+      Mientras quede vacía (""), se mostrará el emblema SVG integrado.
+    */
     const CUENTAS = [
+      // ==================== SÍ REQUIERE FACTURA ====================
       {
         banco: "Banamex",
+        logoKey: "banamex",
+        logoImg: "",
         color: "#004B87",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "002613701821803170",
         numeroCuenta: "2180317",
+        cuentaLabel: "Número de cuenta",
         sucursal: "7018",
+        numeroTarjeta: "",
         requiereFactura: true,
         nota: "Depósito o transferencia"
       },
       {
         banco: "BBVA",
+        logoKey: "bbva",
+        logoImg: "",
         color: "#004481",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "012610004873841061",
         numeroCuenta: "048 738 41 06",
+        cuentaLabel: "Número de cuenta",
         sucursal: "",
+        numeroTarjeta: "",
         requiereFactura: true,
         nota: "Depósito o transferencia"
       },
       {
         banco: "Banorte",
+        logoKey: "banorte",
+        logoImg: "",
         color: "#EB0029",
         titular: "NALLELY GONZALEZ GONZALEZ",
         clabe: "072613012650460319",
         numeroCuenta: "1265046031",
+        cuentaLabel: "Número de cuenta",
         sucursal: "",
+        numeroTarjeta: "",
         requiereFactura: true,
         nota: "Depósito o transferencia"
       },
       {
         banco: "BBVA",
+        logoKey: "bbva",
+        logoImg: "",
         color: "#004481",
         titular: "NALLELY GONZALEZ GONZALEZ",
         clabe: "012610004671468413",
         numeroCuenta: "046 714 68 41",
+        cuentaLabel: "Número de cuenta",
         sucursal: "",
+        numeroTarjeta: "",
         requiereFactura: true,
         nota: "Depósito o transferencia"
+      },
+
+      // ==================== NO REQUIERE FACTURA ====================
+      {
+        banco: "Banco Azteca",
+        logoKey: "azteca",
+        logoImg: "",
+        color: "#006341",
+        titular: "LUIS RAMIREZ SANCHEZ",
+        clabe: "127613013986612808",
+        numeroCuenta: "2122 1398 6612 80",
+        cuentaLabel: "Cuenta (transferencias en Banco Azteca)",
+        sucursal: "",
+        numeroTarjeta: "5512 3824 3184 3343",
+        tarjetaLabel: "Tarjeta (envíos desde otros bancos)",
+        requiereFactura: false,
+        nota: "Depósito o transferencia"
+      },
+      {
+        banco: "Mercado Pago W",
+        logoKey: "mercadopago",
+        logoImg: "",
+        color: "#009EE3",
+        titular: "LUIS RAMIREZ SANCHEZ",
+        clabe: "722969014990037323",
+        numeroCuenta: "",
+        sucursal: "",
+        // Verifica si esta tarjeta corresponde a Mercado Pago W o a Plata Card:
+        numeroTarjeta: "5428 7808 5528 4030",
+        tarjetaLabel: "Número de tarjeta",
+        requiereFactura: false,
+        nota: "Institución SPEI: Mercado Pago W"
+      },
+      {
+        banco: "Plata Card",
+        logoKey: "plata",
+        logoImg: "",
+        color: "#111827",
+        titular: "LUIS RAMIREZ SANCHEZ",
+        clabe: "646190405605204002",
+        numeroCuenta: "",
+        sucursal: "",
+        numeroTarjeta: "5324 1089 2140 7416",
+        tarjetaLabel: "Número de tarjeta",
+        requiereFactura: false,
+        nota: "Institución SPEI: STP (CLABE 646)"
       }
     ];
 
     /* =========================================================================
+       EMBLEMAS SVG DE BANCOS (CARGAN AL INSTANTE SIN ARCHIVOS EXTERNOS)
+       ========================================================================= */
+    const BANK_LOGOS_SVG = {
+      banamex: `
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" fill="#004B87"/>
+          <path d="M10 18 C15 11, 29 11, 34 18" fill="none" stroke="#E31837" stroke-width="3.6" stroke-linecap="round"/>
+          <text x="22" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="9.2" letter-spacing="-0.3">banamex</text>
+        </svg>`,
+      bbva: `
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" fill="#004481"/>
+          <text x="19" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.2">BBV</text>
+          <text x="34.5" y="23.5" text-anchor="middle" fill="#2DCCCD" font-family="Arial, sans-serif" font-weight="900" font-size="11.5">A</text>
+        </svg>`,
+      banorte: `
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" fill="#EB0029"/>
+          <circle cx="22" cy="18.5" r="7.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="22" cy="18.5" r="2.2" fill="#FFFFFF"/>
+          <text x="22" y="35.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.3" letter-spacing="0.4">BANORTE</text>
+        </svg>`,
+      azteca: `
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" fill="#006341"/>
+          <polygon points="22,8 25.5,16 34,16 27,21 29.5,28 22,23.5 14.5,28 17,21 10,16 18.5,16" fill="#FFFFFF"/>
+          <text x="22" y="37.5" text-anchor="middle" fill="#FFDE00" font-family="Arial, sans-serif" font-weight="800" font-size="7.5" letter-spacing="0.4">AZTECA</text>
+        </svg>`,
+      mercadopago: `
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" fill="#009EE3"/>
+          <ellipse cx="22" cy="19" rx="13" ry="9" fill="#FFFFFF"/>
+          <path d="M13 19 Q18 15 22 19 Q26 23 31 19" fill="none" stroke="#009EE3" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="22" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.2">M. PAGO</text>
+        </svg>`,
+      plata: `
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" fill="#111827"/>
+          <rect x="8" y="8" width="28" height="28" rx="7" fill="none" stroke="#FF5A1F" stroke-width="2"/>
+          <text x="22" y="26.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="14">P</text>
+          <text x="22" y="34" text-anchor="middle" fill="#94A3B8" font-family="Arial, sans-serif" font-weight="700" font-size="5.6" letter-spacing="0.6">PLATA</text>
+        </svg>`
+    };
+
+    /* =========================================================================
        LÓGICA DE RENDERIZADO, FILTRADO Y COPIADO SEGURO EN WHATSAPP
        ========================================================================= */
-    let filtroActivo = "Todos";
+    let filtroFactura = "todos"; // "todos" | "con" | "sin"
+    let filtroBanco = "Todos";
     let toastTimer = null;
 
     const ICON_COPY = `
@@ -842,22 +1013,31 @@
       return `${limpia.slice(0, 3)} ${limpia.slice(3, 6)} ${limpia.slice(6, 17)} ${limpia.slice(17)}`;
     }
 
-    function obtenerInicialesBanco(nombreBanco) {
-      const limpio = nombreBanco.trim();
-      if (limpio.length <= 4) return limpio.toUpperCase();
-      const palabras = limpio.split(/\s+/);
-      if (palabras.length >= 2) {
-        return (palabras[0][0] + palabras[1][0]).toUpperCase();
+    function obtenerLogoBanco(cuenta) {
+      if (cuenta.logoImg && cuenta.logoImg.trim() !== "") {
+        return `<img src="${cuenta.logoImg}" alt="Logo ${cuenta.banco}" />`;
       }
-      return limpio.slice(0, 3).toUpperCase();
+      if (cuenta.logoKey && BANK_LOGOS_SVG[cuenta.logoKey]) {
+        return BANK_LOGOS_SVG[cuenta.logoKey];
+      }
+      const iniciales = cuenta.banco.slice(0, 3).toUpperCase();
+      return `<div style="width:100%;height:100%;background:${cuenta.color};color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">${iniciales}</div>`;
     }
 
-    function actualizarEnlaceWhatsApp(banco, titular) {
+    function obtenerCuentasPorFacturacion() {
+      if (filtroFactura === "con") return CUENTAS.filter((c) => c.requiereFactura);
+      if (filtroFactura === "sin") return CUENTAS.filter((c) => !c.requiereFactura);
+      return CUENTAS;
+    }
+
+    function actualizarEnlaceWhatsApp(banco, titular, requiereFactura) {
       const link = document.getElementById("whatsapp-link");
       if (!link) return;
-      const mensaje = banco
-        ? `Hola ${DATOS_NEGOCIO.nombre}, te envío mi comprobante de pago realizado a la cuenta de ${banco} (${titular}).`
-        : `Hola ${DATOS_NEGOCIO.nombre}, te envío mi comprobante de transferencia SPEI.`;
+      let mensaje = `Hola ${DATOS_NEGOCIO.nombre}, te envío mi comprobante de transferencia SPEI.`;
+      if (banco) {
+        const tipo = requiereFactura ? "cuenta con factura" : "cuenta sin factura";
+        mensaje = `Hola ${DATOS_NEGOCIO.nombre}, te envío mi comprobante de pago realizado a ${banco} (${titular} - ${tipo}).`;
+      }
       link.href = `https://wa.me/${DATOS_NEGOCIO.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
     }
 
@@ -928,16 +1108,52 @@
       actualizarEnlaceWhatsApp();
     }
 
+    function renderizarTabsFacturacion() {
+      const tabsEl = document.getElementById("billing-tabs");
+      const total = CUENTAS.length;
+      const conFactura = CUENTAS.filter((c) => c.requiereFactura).length;
+      const sinFactura = total - conFactura;
+
+      const opciones = [
+        { id: "todos", label: `Todas (${total})` },
+        { id: "con", label: `Con factura (${conFactura})` },
+        { id: "sin", label: `Sin factura (${sinFactura})` }
+      ];
+
+      tabsEl.innerHTML = opciones.map((op) => `
+        <button
+          type="button"
+          class="billing-tab ${filtroFactura === op.id ? "active" : ""}"
+          data-billing="${op.id}"
+          role="tab"
+          aria-selected="${filtroFactura === op.id}"
+        >
+          ${op.label}
+        </button>
+      `).join("");
+
+      tabsEl.querySelectorAll(".billing-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filtroFactura = btn.getAttribute("data-billing");
+          filtroBanco = "Todos";
+          renderizarTabsFacturacion();
+          renderizarFiltros();
+          renderizarCuentas();
+        });
+      });
+    }
+
     function renderizarFiltros() {
       const filterBar = document.getElementById("filter-bar");
-      const bancosUnicos = ["Todos", ...new Set(CUENTAS.map((c) => c.banco))];
+      const baseCuentas = obtenerCuentasPorFacturacion();
+      const bancosUnicos = ["Todos", ...new Set(baseCuentas.map((c) => c.banco))];
 
       filterBar.innerHTML = bancosUnicos.map((banco) => {
-        const cuentaRef = CUENTAS.find((c) => c.banco === banco);
+        const cuentaRef = baseCuentas.find((c) => c.banco === banco);
         const dotHtml = cuentaRef
           ? `<span class="filter-dot" style="background-color: ${cuentaRef.color};"></span>`
           : "";
-        const isActive = filtroActivo === banco ? "active" : "";
+        const isActive = filtroBanco === banco ? "active" : "";
         return `
           <button type="button" class="filter-pill ${isActive}" data-filter="${banco}">
             ${dotHtml}
@@ -948,7 +1164,7 @@
 
       filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
-          filtroActivo = btn.getAttribute("data-filter");
+          filtroBanco = btn.getAttribute("data-filter");
           renderizarFiltros();
           renderizarCuentas();
         });
@@ -957,17 +1173,21 @@
 
     function renderizarCuentas() {
       const container = document.getElementById("accounts-container");
-      const filtradas = filtroActivo === "Todos"
-        ? CUENTAS
-        : CUENTAS.filter((c) => c.banco === filtroActivo);
+      const baseCuentas = obtenerCuentasPorFacturacion();
+      const filtradas = filtroBanco === "Todos"
+        ? baseCuentas
+        : baseCuentas.filter((c) => c.banco === filtroBanco);
 
       container.innerHTML = filtradas.map((cuenta, idx) => {
         const clabeLimpia = String(cuenta.clabe).replace(/\D/g, "");
         const clabeVisual = formatearClabeVisual(clabeLimpia);
         const cuentaLimpia = String(cuenta.numeroCuenta || "").replace(/\D/g, "");
-        const iniciales = obtenerInicialesBanco(cuenta.banco);
+        const tarjetaLimpia = String(cuenta.numeroTarjeta || "").replace(/\D/g, "");
         const tieneNumeroCuenta = cuenta.numeroCuenta && cuenta.numeroCuenta.trim() !== "";
         const tieneSucursal = cuenta.sucursal && cuenta.sucursal.trim() !== "";
+        const tieneTarjeta = cuenta.numeroTarjeta && cuenta.numeroTarjeta.trim() !== "";
+        const badgeClass = cuenta.requiereFactura ? "con-factura" : "sin-factura";
+        const badgeText = cuenta.requiereFactura ? "Sí requiere factura" : "No requiere factura";
 
         return `
           <article class="bank-card" data-index="${idx}">
@@ -975,15 +1195,15 @@
             <div class="bank-card-body">
               <div class="bank-header-row">
                 <div class="bank-name-group">
-                  <div class="bank-avatar" style="background-color: ${cuenta.color};">
-                    ${iniciales}
+                  <div class="bank-logo-box">
+                    ${obtenerLogoBanco(cuenta)}
                   </div>
                   <div>
                     <h2 class="bank-name">${cuenta.banco}</h2>
                     ${cuenta.nota ? `<p class="bank-note">${cuenta.nota}</p>` : ""}
                   </div>
                 </div>
-                ${cuenta.requiereFactura ? `<span class="factura-badge">Si requiere factura</span>` : ""}
+                <span class="factura-badge ${badgeClass}">${badgeText}</span>
               </div>
 
               <div class="detail-block">
@@ -1010,9 +1230,9 @@
                 ${tieneNumeroCuenta ? `
                   <div class="account-extra">
                     <div class="account-extra-info">
-                      <span class="account-extra-label">Número de cuenta</span>
+                      <span class="account-extra-label">${cuenta.cuentaLabel || "Número de cuenta"}</span>
                       <span class="account-extra-num">${cuenta.numeroCuenta}</span>
-                      ${tieneSucursal ? `<span class="account-sucursal">Sucursal: ${cuenta.sucursal}</span>` : ""}
+                      ${tieneSucursal ? `<span class="account-helper">Para depósito en ventanilla/cajero Banamex usa también la sucursal</span>` : ""}
                     </div>
                     <button
                       type="button"
@@ -1021,10 +1241,52 @@
                       data-copy-label="Cuenta de ${cuenta.banco} copiada"
                       data-bank-name="${cuenta.banco}"
                       data-titular="${cuenta.titular}"
+                      data-factura="${cuenta.requiereFactura}"
                       aria-label="Copiar número de cuenta de ${cuenta.banco}"
                     >
                       ${ICON_COPY_SM}
                       <span>Copiar cuenta</span>
+                    </button>
+                  </div>
+                ` : ""}
+
+                ${tieneSucursal ? `
+                  <div class="account-extra">
+                    <div class="account-extra-info">
+                      <span class="account-extra-label">Sucursal (solo ventanilla/cajero)</span>
+                      <span class="account-extra-num">${cuenta.sucursal}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-copy-mini"
+                      data-copy-value="${cuenta.sucursal}"
+                      data-copy-label="Sucursal ${cuenta.sucursal} copiada"
+                      aria-label="Copiar sucursal de ${cuenta.banco}"
+                    >
+                      ${ICON_COPY_SM}
+                      <span>Copiar sucursal</span>
+                    </button>
+                  </div>
+                ` : ""}
+
+                ${tieneTarjeta ? `
+                  <div class="account-extra">
+                    <div class="account-extra-info">
+                      <span class="account-extra-label">${cuenta.tarjetaLabel || "Número de tarjeta"}</span>
+                      <span class="account-extra-num">${cuenta.numeroTarjeta}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-copy-mini"
+                      data-copy-value="${tarjetaLimpia}"
+                      data-copy-label="Tarjeta de ${cuenta.banco} copiada"
+                      data-bank-name="${cuenta.banco}"
+                      data-titular="${cuenta.titular}"
+                      data-factura="${cuenta.requiereFactura}"
+                      aria-label="Copiar número de tarjeta de ${cuenta.banco}"
+                    >
+                      ${ICON_COPY_SM}
+                      <span>Copiar tarjeta</span>
                     </button>
                   </div>
                 ` : ""}
@@ -1036,6 +1298,7 @@
                 data-copy-clabe="${clabeLimpia}"
                 data-bank-name="${cuenta.banco}"
                 data-titular="${cuenta.titular}"
+                data-factura="${cuenta.requiereFactura}"
               >
                 ${ICON_COPY}
                 <span>Copiar CLABE</span>
@@ -1045,14 +1308,15 @@
         `;
       }).join("");
 
-      // Eventos para copiar CLABE (botón principal)
       container.querySelectorAll(".btn-copy-clabe").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const clabe = btn.getAttribute("data-copy-clabe");
           const banco = btn.getAttribute("data-bank-name");
           const titular = btn.getAttribute("data-titular");
+          const reqFactura = btn.getAttribute("data-factura") === "true";
+
           await copiarTextoAlPortapapeles(clabe);
-          actualizarEnlaceWhatsApp(banco, titular);
+          actualizarEnlaceWhatsApp(banco, titular, reqFactura);
 
           btn.classList.add("copied");
           btn.innerHTML = `${ICON_CHECK}<span>¡CLABE copiada!</span>`;
@@ -1066,18 +1330,18 @@
         });
       });
 
-      // Eventos para botones mini (Titular y Número de cuenta)
       container.querySelectorAll(".btn-copy-mini").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const valor = btn.getAttribute("data-copy-value");
           const mensaje = btn.getAttribute("data-copy-label") || "Copiado al portapapeles";
           const banco = btn.getAttribute("data-bank-name");
           const titular = btn.getAttribute("data-titular");
+          const reqFactura = btn.getAttribute("data-factura") === "true";
           const textoOriginal = btn.querySelector("span").textContent;
 
           await copiarTextoAlPortapapeles(valor);
           if (banco && titular) {
-            actualizarEnlaceWhatsApp(banco, titular);
+            actualizarEnlaceWhatsApp(banco, titular, reqFactura);
           }
 
           btn.classList.add("copied");
@@ -1095,6 +1359,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       renderizarEncabezado();
+      renderizarTabsFacturacion();
       renderizarFiltros();
       renderizarCuentas();
     });
