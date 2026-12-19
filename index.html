@@ -826,18 +826,12 @@
       whatsappVisible: "953 125 6836"
     };
 
-    /*
-      Tip para logos PNG oficiales:
-      Si subes imágenes oficiales a una carpeta "logos/" en tu repositorio
-      (ej. logos/bbva.png), escribe esa ruta en la propiedad logoImg.
-      Mientras quede vacía (""), se mostrará el emblema SVG integrado.
-    */
     const CUENTAS = [
       // ==================== SÍ REQUIERE FACTURA ====================
       {
         banco: "Banamex",
         logoKey: "banamex",
-        logoImg: "",
+        logoImg: "./logos/banamex.png",
         color: "#004B87",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "002613701821803170",
@@ -851,7 +845,7 @@
       {
         banco: "BBVA",
         logoKey: "bbva",
-        logoImg: "",
+        logoImg: "./logos/bbva.png",
         color: "#004481",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "012610004873841061",
@@ -865,7 +859,7 @@
       {
         banco: "Banorte",
         logoKey: "banorte",
-        logoImg: "",
+        logoImg: "./logos/banorte.png",
         color: "#EB0029",
         titular: "NALLELY GONZALEZ GONZALEZ",
         clabe: "072613012650460319",
@@ -879,7 +873,7 @@
       {
         banco: "BBVA",
         logoKey: "bbva",
-        logoImg: "",
+        logoImg: "./logos/bbva.png",
         color: "#004481",
         titular: "NALLELY GONZALEZ GONZALEZ",
         clabe: "012610004671468413",
@@ -895,7 +889,7 @@
       {
         banco: "Banco Azteca",
         logoKey: "azteca",
-        logoImg: "",
+        logoImg: "./logos/azteca.png",
         color: "#006341",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "127613013986612808",
@@ -910,7 +904,7 @@
       {
         banco: "Mercado Pago W",
         logoKey: "mercadopago",
-        logoImg: "",
+        logoImg: "./logos/mercadopago.png",
         color: "#009EE3",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "722969014990037323",
@@ -925,7 +919,7 @@
       {
         banco: "Plata Card",
         logoKey: "plata",
-        logoImg: "",
+        logoImg: "./logos/plata.png",
         color: "#111827",
         titular: "LUIS RAMIREZ SANCHEZ",
         clabe: "646190405605204002",
@@ -939,7 +933,7 @@
     ];
 
     /* =========================================================================
-       EMBLEMAS SVG DE BANCOS (CARGAN AL INSTANTE SIN ARCHIVOS EXTERNOS)
+       EMBLEMAS SVG DE BANCOS (RESPALDO AUTOMÁTICO)
        ========================================================================= */
     const BANK_LOGOS_SVG = {
       banamex: `
