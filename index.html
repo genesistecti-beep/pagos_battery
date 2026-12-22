@@ -1061,4 +1061,302 @@
         const range = document.createRange();
         range.selectNodeContents(textarea);
         const selection = window.getSelection();
-        selection.removeAllRanges
+        selection.removeAllRanges();
+        selection.addRange(range);
+        textarea.setSelectionRange(0, texto.length);
+
+        const exito = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return exito;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function mostrarToast(mensaje) {
+      const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = mensaje;
+      toastEl.classList.add("show");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2600);
+    }
+
+    function renderizarEncabezado() {
+      document.getElementById("business-name").textContent = DATOS_NEGOCIO.nombre;
+      const elSlogan = document.getElementById("business-slogan");
+      elSlogan.textContent = DATOS_NEGOCIO.eslogan || "";
+      elSlogan.style.display = DATOS_NEGOCIO.eslogan ? "block" : "none";
+
+      const elRfc = document.getElementById("business-rfc");
+      if (DATOS_NEGOCIO.rfc && DATOS_NEGOCIO.rfc.trim() !== "") {
+        elRfc.textContent = DATOS_NEGOCIO.rfc.trim();
+        elRfc.style.display = "block";
+      } else {
+        elRfc.style.display = "none";
+      }
+
+      actualizarEnlaceWhatsApp();
+    }
+
+    function renderizarTabsFacturacion() {
+      const tabsEl = document.getElementById("billing-tabs");
+      const total = CUENTAS.length;
+      const conFactura = CUENTAS.filter((c) => c.requiereFactura).length;
+      const sinFactura = total - conFactura;
+
+      const opciones = [
+        { id: "todos", label: `Todas (${total})` },
+        { id: "con", label: `Con factura (${conFactura})` },
+        { id: "sin", label: `Sin factura (${sinFactura})` }
+      ];
+
+      tabsEl.innerHTML = opciones.map((op) => `
+        <button
+          type="button"
+          class="billing-tab ${filtroFactura === op.id ? "active" : ""}"
+          data-billing="${op.id}"
+          role="tab"
+          aria-selected="${filtroFactura === op.id}"
+        >
+          ${op.label}
+        </button>
+      `).join("");
+
+      tabsEl.querySelectorAll(".billing-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filtroFactura = btn.getAttribute("data-billing");
+          filtroBanco = "Todos";
+          renderizarTabsFacturacion();
+          renderizarFiltros();
+          renderizarCuentas();
+        });
+      });
+    }
+
+    function renderizarFiltros() {
+      const filterBar = document.getElementById("filter-bar");
+      const baseCuentas = obtenerCuentasPorFacturacion();
+      const bancosUnicos = ["Todos", ...new Set(baseCuentas.map((c) => c.banco))];
+
+      filterBar.innerHTML = bancosUnicos.map((banco) => {
+        const cuentaRef = baseCuentas.find((c) => c.banco === banco);
+        const dotHtml = cuentaRef
+          ? `<span class="filter-dot" style="background-color: ${cuentaRef.color};"></span>`
+          : "";
+        const isActive = filtroBanco === banco ? "active" : "";
+        return `
+          <button type="button" class="filter-pill ${isActive}" data-filter="${banco}">
+            ${dotHtml}
+            <span>${banco}</span>
+          </button>
+        `;
+      }).join("");
+
+      filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filtroBanco = btn.getAttribute("data-filter");
+          renderizarFiltros();
+          renderizarCuentas();
+        });
+      });
+    }
+
+    function renderizarCuentas() {
+      const container = document.getElementById("accounts-container");
+      const baseCuentas = obtenerCuentasPorFacturacion();
+      const filtradas = filtroBanco === "Todos"
+        ? baseCuentas
+        : baseCuentas.filter((c) => c.banco === filtroBanco);
+
+      container.innerHTML = filtradas.map((cuenta, idx) => {
+        const clabeLimpia = String(cuenta.clabe).replace(/\D/g, "");
+        const clabeVisual = formatearClabeVisual(clabeLimpia);
+        const cuentaLimpia = String(cuenta.numeroCuenta || "").replace(/\D/g, "");
+        const tarjetaLimpia = String(cuenta.numeroTarjeta || "").replace(/\D/g, "");
+        const tieneNumeroCuenta = cuenta.numeroCuenta && cuenta.numeroCuenta.trim() !== "";
+        const tieneSucursal = cuenta.sucursal && cuenta.sucursal.trim() !== "";
+        const tieneTarjeta = cuenta.numeroTarjeta && cuenta.numeroTarjeta.trim() !== "";
+        const badgeClass = cuenta.requiereFactura ? "con-factura" : "sin-factura";
+        const badgeText = cuenta.requiereFactura ? "Sí requiere factura" : "No requiere factura";
+
+        return `
+          <article class="bank-card" data-index="${idx}">
+            <div class="bank-accent-bar" style="background-color: ${cuenta.color};"></div>
+            <div class="bank-card-body">
+              <div class="bank-header-row">
+                <div class="bank-name-group">
+                  <div class="bank-logo-box">
+                    ${obtenerLogoBanco(cuenta)}
+                  </div>
+                  <div>
+                    <h2 class="bank-name">${cuenta.banco}</h2>
+                    ${cuenta.nota ? `<p class="bank-note">${cuenta.nota}</p>` : ""}
+                  </div>
+                </div>
+                <span class="factura-badge ${badgeClass}">${badgeText}</span>
+              </div>
+
+              <div class="detail-block">
+                <div class="detail-label">Beneficiario / Titular</div>
+                <div class="copy-row">
+                  <span class="titular-value">${cuenta.titular}</span>
+                  <button
+                    type="button"
+                    class="btn-copy-mini"
+                    data-copy-value="${cuenta.titular}"
+                    data-copy-label="Nombre del titular copiado"
+                    aria-label="Copiar nombre del titular de ${cuenta.banco}"
+                  >
+                    ${ICON_COPY_SM}
+                    <span>Copiar</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="clabe-box">
+                <div class="detail-label">CLABE Interbancaria (18 dígitos)</div>
+                <div class="clabe-number">${clabeVisual}</div>
+
+                ${tieneNumeroCuenta ? `
+                  <div class="account-extra">
+                    <div class="account-extra-info">
+                      <span class="account-extra-label">${cuenta.cuentaLabel || "Número de cuenta"}</span>
+                      <span class="account-extra-num">${cuenta.numeroCuenta}</span>
+                      ${tieneSucursal ? `<span class="account-helper">Para depósito en ventanilla/cajero Banamex usa también la sucursal</span>` : ""}
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-copy-mini"
+                      data-copy-value="${cuentaLimpia}"
+                      data-copy-label="Cuenta de ${cuenta.banco} copiada"
+                      data-bank-name="${cuenta.banco}"
+                      data-titular="${cuenta.titular}"
+                      data-factura="${cuenta.requiereFactura}"
+                      aria-label="Copiar número de cuenta de ${cuenta.banco}"
+                    >
+                      ${ICON_COPY_SM}
+                      <span>Copiar cuenta</span>
+                    </button>
+                  </div>
+                ` : ""}
+
+                ${tieneSucursal ? `
+                  <div class="account-extra">
+                    <div class="account-extra-info">
+                      <span class="account-extra-label">Sucursal (solo ventanilla/cajero)</span>
+                      <span class="account-extra-num">${cuenta.sucursal}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-copy-mini"
+                      data-copy-value="${cuenta.sucursal}"
+                      data-copy-label="Sucursal ${cuenta.sucursal} copiada"
+                      aria-label="Copiar sucursal de ${cuenta.banco}"
+                    >
+                      ${ICON_COPY_SM}
+                      <span>Copiar sucursal</span>
+                    </button>
+                  </div>
+                ` : ""}
+
+                ${tieneTarjeta ? `
+                  <div class="account-extra">
+                    <div class="account-extra-info">
+                      <span class="account-extra-label">${cuenta.tarjetaLabel || "Número de tarjeta"}</span>
+                      <span class="account-extra-num">${cuenta.numeroTarjeta}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-copy-mini"
+                      data-copy-value="${tarjetaLimpia}"
+                      data-copy-label="Tarjeta de ${cuenta.banco} copiada"
+                      data-bank-name="${cuenta.banco}"
+                      data-titular="${cuenta.titular}"
+                      data-factura="${cuenta.requiereFactura}"
+                      aria-label="Copiar número de tarjeta de ${cuenta.banco}"
+                    >
+                      ${ICON_COPY_SM}
+                      <span>Copiar tarjeta</span>
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+
+              <button
+                type="button"
+                class="btn-copy-clabe"
+                data-copy-clabe="${clabeLimpia}"
+                data-bank-name="${cuenta.banco}"
+                data-titular="${cuenta.titular}"
+                data-factura="${cuenta.requiereFactura}"
+              >
+                ${ICON_COPY}
+                <span>Copiar CLABE</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".btn-copy-clabe").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const clabe = btn.getAttribute("data-copy-clabe");
+          const banco = btn.getAttribute("data-bank-name");
+          const titular = btn.getAttribute("data-titular");
+          const reqFactura = btn.getAttribute("data-factura") === "true";
+
+          await copiarTextoAlPortapapeles(clabe);
+          actualizarEnlaceWhatsApp(banco, titular, reqFactura);
+
+          btn.classList.add("copied");
+          btn.innerHTML = `${ICON_CHECK}<span>¡CLABE copiada!</span>`;
+          mostrarToast(`CLABE de ${banco} copiada (18 dígitos)`);
+
+          clearTimeout(btn._resetTimer);
+          btn._resetTimer = setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = `${ICON_COPY}<span>Copiar CLABE</span>`;
+          }, 2500);
+        });
+      });
+
+      container.querySelectorAll(".btn-copy-mini").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const valor = btn.getAttribute("data-copy-value");
+          const mensaje = btn.getAttribute("data-copy-label") || "Copiado al portapapeles";
+          const banco = btn.getAttribute("data-bank-name");
+          const titular = btn.getAttribute("data-titular");
+          const reqFactura = btn.getAttribute("data-factura") === "true";
+          const textoOriginal = btn.querySelector("span").textContent;
+
+          await copiarTextoAlPortapapeles(valor);
+          if (banco && titular) {
+            actualizarEnlaceWhatsApp(banco, titular, reqFactura);
+          }
+
+          btn.classList.add("copied");
+          btn.innerHTML = `<span>¡Copiado!</span>`;
+          mostrarToast(mensaje);
+
+          clearTimeout(btn._resetTimer);
+          btn._resetTimer = setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = `${ICON_COPY_SM}<span>${textoOriginal}</span>`;
+          }, 2000);
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderizarEncabezado();
+      renderizarTabsFacturacion();
+      renderizarFiltros();
+      renderizarCuentas();
+    });
+  </script>
+</body>
+</html>
